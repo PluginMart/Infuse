@@ -66,6 +66,8 @@ public class PlayerJoinListener implements Listener {
 
     @EventHandler
     public void giveResourcePack(PlayerJoinEvent event) {
+        if (!plugin.getMainConfig().autoInstallPackToPlayers()) return;
+
         var request = ResourcePackRequest.resourcePackRequest()
                 .packs(Infuse.RESOURCE_PACK)
                 .required(true)

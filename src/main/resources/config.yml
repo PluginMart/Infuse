@@ -16,6 +16,10 @@
 # We support "en_US", "tr", "ru", and "es"
 lang: en_US
 
+# This makes it so your players don't have to install the pack manually
+# If false, this will require players that join your server install the pack manually.
+auto_install_pack_to_players: true
+
 allow_infinite_effects: false
 
 empty_effect_icon: true

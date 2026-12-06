@@ -122,6 +122,9 @@ public class MainConfig {
 
     /** Applies changes to the config and carries across old settings. */
     public void applyUpdates() {
+        // so it doesn't get put below the config_version thing
+        if (!config.contains("auto_install_pack_to_players")) config.set("auto_install_pack_to_players", true);
+
         if (this.config.getString("config_version") == null) {
             // Backing up the old config and loading the new one
             backupConfig();
@@ -251,6 +254,10 @@ public class MainConfig {
 
     public String lang() {
         return config.getString("lang", "en_US");
+    }
+
+    public Boolean autoInstallPackToPlayers() {
+        return config.getBoolean("auto_install_pack_to_players", true);
     }
 
     public boolean allowInfiniteEffects() {

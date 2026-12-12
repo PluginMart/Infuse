@@ -104,6 +104,7 @@ craft_limits:
 #
 
 # Full cooldown is duration + cooldown
+# Note: anything that ends with `_chance`, 1 = 100%, 0.5 = 50%, etc
 emerald:
   cooldown:
     default: 91
@@ -118,8 +119,12 @@ emerald:
     lock_duration_seconds: 10
     looting_level: 5
     xp_multiplier: 2
+    preserve_consumables_chance: 0.5
+    preserve_experience_bottle_chance: 0.5
   spark:
     xp_multiplier: 4
+    preserve_consumables_chance: 0.75
+    preserve_experience_bottle_chance: 0.75
   blacklisted_worlds: []
 
 ender:
@@ -172,8 +177,9 @@ frost:
   passive:
     # WARNING: The higher this value is, the more it can impact server performance.
     snow_changing_radius: 3
-    # How fast should they be able to walk in powdered snow?
     powdered_snow_walk_speed: 0.6
+    snow_walk_speed: 2
+    ice_walk_speed: 2
   spark:
     radius: 5
   blacklisted_worlds: []

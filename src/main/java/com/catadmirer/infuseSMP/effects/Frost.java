@@ -71,7 +71,14 @@ public class Frost extends InfuseEffect {
 
                 if (!MaterialSetTag.ICE.isTagged(mat) && !mat.equals(Material.SNOW) && !mat.equals(Material.SNOW_BLOCK)) break;
 
-                Bukkit.getScheduler().runTask(plugin, () -> owner.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 40, 2, false, false)));
+                Bukkit.getScheduler().runTask(plugin, () -> {
+                    // need to add - 1 to the ice/snow walk speed because for some reasn if you set the config to 2 it sets the speed to 3???
+                    if (MaterialSetTag.ICE.isTagged(mat)) {
+                        owner.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 40, plugin.getMainConfig().frostIceWalkSpeed() - 1, false, false));
+                    } else {
+                        owner.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 40, plugin.getMainConfig().frostSnowWalkSpeed() - 1, false, false));
+                    }
+                });
                 break;
             }
         });
@@ -85,11 +92,9 @@ public class Frost extends InfuseEffect {
     public void activateSpark(Player owner, String slot) {
         UUID playerUUID = owner.getUniqueId();
 
-
         if (CooldownManager.isOnCooldown(playerUUID, plainKey + "_" + slot)) return;
         if (!plugin.getRegionBlocker().canUseSpark(owner)) return;
         if (plugin.getRegionBlocker().isEffectBlocked(owner, this)) return;
-
 
         owner.getWorld().playSound(owner.getLocation(), Sound.BLOCK_BEACON_POWER_SELECT, 1, 1);
         owner.addPotionEffect(new PotionEffect(PotionEffectType.UNLUCK, 300, 0));

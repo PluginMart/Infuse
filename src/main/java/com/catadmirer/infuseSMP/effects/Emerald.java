@@ -34,7 +34,9 @@ import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.event.enchantment.PrepareItemEnchantEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.ExpBottleEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
+import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.PlayerDropItemEvent;
@@ -341,12 +343,12 @@ public class Emerald extends InfuseEffect {
 
         ItemStack consumedItem = event.getItem();
 
-        // Not allowing potions to be be preserved
+        // Not allowing potions to be preserved
         if (consumedItem.getType() == Material.POTION) return;
 
         // Getting the chance for the item to not be consumed
-        double chance = 0.5;
-        if (CooldownManager.isEffectActive(player.getUniqueId(), "emerald")) chance = 0.75;
+        double chance = plugin.getMainConfig().emeraldPreserveConsumablesChancePassive();
+        if (CooldownManager.isEffectActive(player.getUniqueId(), "emerald")) chance = plugin.getMainConfig().emeraldPreserveConsumablesChanceSpark();
 
         // Rolling the dice
         if (Math.random() > chance) return;
@@ -358,6 +360,36 @@ public class Emerald extends InfuseEffect {
         // Playing a noise
         player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1, 1);
         player.getWorld().spawnParticle(Particle.HAPPY_VILLAGER, player.getLocation(), 3, 1.5, 0.5, 0.5, 0.01);
+    }
+
+    // TODO: double check this even exists (doesn't say anything in the lore of the emerald effect about it)
+    // Apparently exp bottle's count as a consumable (idk about the accuracy of this)
+    @EventHandler
+    public void emeraldPreserveExperienceBottles(ExpBottleEvent event) {
+        final Player player = (Player) event.getEntity().getShooter();
+        if (player == null) return;
+
+        // Making sure the player has the emerald effect
+        if (!plugin.getDataManager().hasEffect(player, this)) return;
+        if (plugin.getRegionBlocker().isEffectBlocked(player, this)) return;
+
+        // need this to replicate the exact bottle thrown
+        final ItemStack thrown = event.getEntity().getItem();
+
+        // Getting the chance for the item to be refunded
+        double chance = plugin.getMainConfig().emeraldPreserveExperienceBottleChancePassive();
+        if (CooldownManager.isEffectActive(player.getUniqueId(), "emerald")) chance = plugin.getMainConfig().emeraldPreserveExperienceBottleChanceSpark();
+
+        // Rolling the dice
+        if (Math.random() > chance) return;
+
+        // Refunding the item
+        player.getInventory().addItem(thrown);
+
+        // Playing a noise
+        // TODO: need to figure out what sound and particle to play.
+//        player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1, 1);
+//        player.getWorld().spawnParticle(Particle.HAPPY_VILLAGER, player.getLocation(), 3, 1.5, 0.5, 0.5, 0.01);
     }
 
     @EventHandler

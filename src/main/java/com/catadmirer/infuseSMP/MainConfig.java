@@ -122,9 +122,6 @@ public class MainConfig {
 
     /** Applies changes to the config and carries across old settings. */
     public void applyUpdates() {
-        // so it doesn't get put below the config_version thing
-        if (!config.contains("auto_install_pack_to_players")) config.set("auto_install_pack_to_players", true);
-
         if (this.config.getString("config_version") == null) {
             // Backing up the old config and loading the new one
             backupConfig();
@@ -239,11 +236,22 @@ public class MainConfig {
             load();
         }
 
+        if (!config.contains("auto_install_pack_to_players")) config.set("auto_install_pack_to_players", true);
+
+        if (!config.contains("emerald.passive.preserve_consumables_chance")) config.set("emerald.passive.preserve_consumables_chance", 0.5);
+        if (!config.contains("emerald.spark.preserve_consumables_chance")) config.set("emerald.spark.preserve_consumables_chance", 0.75);
+
+        if (!config.contains("emerald.passive.preserve_experience_bottle_chance")) config.set("emerald.passive.preserve_experience_bottle_chance", 0.5);
+        if (!config.contains("emerald.spark.preserve_experience_bottle_chance")) config.set("emerald.spark.preserve_experience_bottle_chance", 0.5);
+
         if (!config.contains("ocean.spark.drown_radius")) config.set("ocean.spark.drown_radius", 5);
         if (!config.contains("ocean.spark.drown_interval")) config.set("ocean.spark.drown_interval", 1);
 
         if (!config.contains("thunder.thunder_damage")) config.set("thunder.thunder_damage", 2);
         if (!config.contains("thunder.passive.chain_lightning_radius")) config.set("thunder.passive.chain_lightning_radius", 3);
+
+        if (!config.contains("frost.passive.ice_walk_speed")) config.set("frost.passive.ice_walk_speed", 2);
+        if (!config.contains("frost.passive.snow_walk_speed")) config.set("frost.passive.snow_walk_speed", 2);
 
         saveSilently();
     }
@@ -417,6 +425,22 @@ public class MainConfig {
         return config.getDouble("emerald.spark.xp_multiplier", 4);
     }
 
+    public double emeraldPreserveConsumablesChancePassive() {
+        return config.getDouble("emerald.passive.preserve_consumables_chance", 0.5);
+    }
+
+    public double emeraldPreserveConsumablesChanceSpark() {
+        return config.getDouble("emerald.spark.preserve_consumables_chance", 0.75);
+    }
+
+    public double emeraldPreserveExperienceBottleChancePassive() {
+        return config.getDouble("emerald.passive.preserve_experience_bottle_chance", 0.5);
+    }
+
+    public double emeraldPreserveExperienceBottleChanceSpark() {
+        return config.getDouble("emerald.spark.preserve_experience_bottle_chance", 0.75);
+    }
+
     //
     // Ender Configs
     //
@@ -467,6 +491,14 @@ public class MainConfig {
 
     public double frostPassiveWalkSpeed() {
         return config.getDouble("frost.passive.powdered_snow_walk_speed", 0.6);
+    }
+
+    public int frostSnowWalkSpeed() {
+        return config.getInt("frost.passive.snow_walk_speed", 2);
+    }
+
+    public int frostIceWalkSpeed() {
+        return config.getInt("frost.passive.ice_walk_speed", 10);
     }
 
     public double frostSparkRadius() {

@@ -253,6 +253,8 @@ public class MainConfig {
         if (!config.contains("frost.passive.ice_walk_speed")) config.set("frost.passive.ice_walk_speed", 2);
         if (!config.contains("frost.passive.snow_walk_speed")) config.set("frost.passive.snow_walk_speed", 2);
 
+        if (!config.contains("speed.spark.speed_effect_limit")) config.set("speed.spark.speed_effect_limit", 5);
+
         saveSilently();
     }
 
@@ -599,10 +601,9 @@ public class MainConfig {
         return config.getInt("speed.spark.player_velocity_multiplier", 2);
     }
 
-    // TODO: implement
-    //public int maxSpeedCap() {
-//        return config.getInt("speed.spark.speed_cap", 5);
-//    }
+    public int maxSpeedCap() {
+        return config.getInt("speed.spark.speed_effect_limit", 5);
+    }
 
     //
     // Strength Configs

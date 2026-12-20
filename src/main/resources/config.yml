@@ -258,6 +258,7 @@ speed:
   spark:
     dash_multiplier: 2
     player_velocity_multiplier: 2
+    speed_effect_limit: 5
   blacklisted_worlds: []
 
 strength:

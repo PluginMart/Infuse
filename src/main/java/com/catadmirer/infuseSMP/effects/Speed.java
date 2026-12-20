@@ -5,6 +5,8 @@ import com.catadmirer.infuseSMP.Message;
 import com.catadmirer.infuseSMP.managers.CooldownManager;
 import com.catadmirer.infuseSMP.managers.ParticleManager;
 
+import net.kyori.adventure.text.Component;
+import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -131,7 +133,7 @@ public class Speed extends InfuseEffect {
         if (lvl < 0) lvl = 0;
 
         owner.removePotionEffect(PotionEffectType.SPEED);
-        owner.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, -1, lvl * plugin.getMainConfig().speedPlayerVelocityMultiplier(), false, false, false));
+        if (lvl > 0) owner.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, -1, Math.min((lvl - 1) * plugin.getMainConfig().speedPlayerVelocityMultiplier(), plugin.getMainConfig().maxSpeedCap() - 1), false, false, false));
     }
 
     //// Listeners ////

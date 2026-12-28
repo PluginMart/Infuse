@@ -197,7 +197,7 @@ public class Thief extends InfuseEffect {
 
         // Starting the task to update the bossbar and eventually revert the disguise.
         Bukkit.getScheduler().runTaskTimer(plugin, task -> {
-            long timeLeft = disguiseEndTime - System.currentTimeMillis();
+            long timeLeft = (disguiseEndTime - System.currentTimeMillis()) / 1000;
 
             if (timeLeft < 0 || timeLeft / 3600.0 < 0) {
                 removeDisguise(thiefUser);

@@ -77,12 +77,12 @@ public class ParticleManager {
     }
 
     public static void dropEffect(Infuse plugin, boolean bottomToTop, @NotNull InfuseEffect effect, Location location) {
-        final Location base = location.add(0, bottomToTop ? 0 : 2, 0);
         final World world = location.getWorld();
         Color color = Color.fromARGB(effect.getPotionColor().getRGB());
         final Particle.DustOptions dust = new Particle.DustOptions(color, 0.7F);
         final int points = 16;
         final double radius = 0.6;
+
         (new BukkitRunnable() {
             double y = 0;
 
@@ -96,13 +96,13 @@ public class ParticleManager {
                         double angle = Math.PI * 2 * i / points;
                         double x = Math.cos(angle) * radius;
                         double z = Math.sin(angle) * radius;
-                        world.spawnParticle(Particle.DUST, base.clone().add(x, ringY, z), 0, 0, 0, 0, 1, dust);
+                        world.spawnParticle(Particle.DUST, location.clone().add(x, ringY, z), 0, 0, 0, 0, 1, dust);
                     }
 
                     this.y += 0.15;
                 }
             }
         }).runTaskTimer(plugin, 0, 1);
-        world.playSound(base, Sound.ENTITY_TURTLE_EGG_BREAK, 1.3F, 1.2F);
+        world.playSound(location, Sound.ENTITY_TURTLE_EGG_BREAK, 1.3F, 1.2F);
     }
 }

@@ -15,6 +15,6 @@ public class EntityPickupItemListener implements Listener {
         ItemStack item = event.getItem().getItemStack();
         InfuseEffect effect = InfuseEffect.getEffect(item);
         if (effect == null) return;
-        ParticleManager.dropEffect(Infuse.getInstance(), true, effect, event.getItem().getLocation());
+        ParticleManager.dropEffect(Infuse.getInstance(), true, effect, event.getEntity().getLocation());
     }
 }

@@ -113,6 +113,7 @@ emerald:
     default: 30
     augmented: 35
   passive:
+    hero_village_level: 1
     xp_stolen_per_hit: 15
     xp_stolen_percent: 1
     percent_xp_to_share: 0.5
@@ -122,6 +123,7 @@ emerald:
     preserve_consumables_chance: 0.5
     preserve_experience_bottle_chance: 0.5
   spark:
+    hero_village_level: 5
     xp_multiplier: 4
     preserve_consumables_chance: 0.75
     preserve_experience_bottle_chance: 0.75

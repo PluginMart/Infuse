@@ -68,7 +68,7 @@ public class Emerald extends InfuseEffect {
     public void equip(Player owner, String slot) {
         if (plugin.getRegionBlocker().isEffectBlocked(owner, this)) return;
         // Applying the potion effect to the player
-        owner.addPotionEffect(new PotionEffect(PotionEffectType.HERO_OF_THE_VILLAGE, -1, 0));
+        owner.addPotionEffect(new PotionEffect(PotionEffectType.HERO_OF_THE_VILLAGE, -1, plugin.getMainConfig().emeraldHeroOfVillageLevelPassive()));
 
         if (!(ItemUtil.isSword(owner.getInventory().getItemInMainHand()))) return;
         ItemUtil.applySpecialEnchantment(owner.getInventory().getItemInMainHand(), LOOTING_KEY, Enchantment.LOOTING, plugin.getMainConfig().emeraldLootingLevel());
@@ -103,7 +103,7 @@ public class Emerald extends InfuseEffect {
         long cooldown = plugin.getMainConfig().cooldown(this);
         long duration = plugin.getMainConfig().duration(this);
 
-        owner.addPotionEffect(new PotionEffect(PotionEffectType.HERO_OF_THE_VILLAGE, (int) duration * 20, 4));
+        owner.addPotionEffect(new PotionEffect(PotionEffectType.HERO_OF_THE_VILLAGE, (int) duration * 20, plugin.getMainConfig().emeraldHeroOfVillageLevelSpark()));
 
         CooldownManager.setTimes(playerUUID, plainKey + "_" + slot, duration, cooldown);
     }

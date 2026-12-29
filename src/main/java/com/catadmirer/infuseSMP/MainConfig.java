@@ -244,6 +244,9 @@ public class MainConfig {
         if (!config.contains("emerald.passive.preserve_experience_bottle_chance")) config.set("emerald.passive.preserve_experience_bottle_chance", 0.5);
         if (!config.contains("emerald.spark.preserve_experience_bottle_chance")) config.set("emerald.spark.preserve_experience_bottle_chance", 0.5);
 
+        if (!config.contains("emerald.passive.hero_village_level")) config.set("emerald.passive.hero_village_level", 1);
+        if (!config.contains("emerald.spark.hero_village_level")) config.set("emerald.spark.hero_village_level", 4);
+
         if (!config.contains("ocean.spark.drown_radius")) config.set("ocean.spark.drown_radius", 5);
         if (!config.contains("ocean.spark.drown_interval")) config.set("ocean.spark.drown_interval", 1);
 
@@ -441,6 +444,14 @@ public class MainConfig {
 
     public double emeraldPreserveExperienceBottleChanceSpark() {
         return config.getDouble("emerald.spark.preserve_experience_bottle_chance", 0.75);
+    }
+
+    public int emeraldHeroOfVillageLevelPassive() {
+        return config.getInt("emerald.passive.hero_village_level", 1) - 1;
+    }
+
+    public int emeraldHeroOfVillageLevelSpark() {
+        return config.getInt("emerald.spark.hero_village_level", 5) - 1;
     }
 
     //
